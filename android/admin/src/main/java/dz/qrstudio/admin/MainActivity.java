@@ -18,7 +18,13 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 import java.io.OutputStream;
 
@@ -28,12 +34,20 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://appassets.androidplatform.net/assets/www/index.html";
     private WebView webView;
     private byte[] pendingCsv;
+    private boolean keyboardVisible;
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Android 15 impose le dessin derrière les barres système. On le rend
+        // cohérent sur les anciennes versions et on réserve la zone sûre ci-dessous.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.rgb(9, 10, 22));
         getWindow().setNavigationBarColor(Color.rgb(9, 10, 22));
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(false);
+        controller.setAppearanceLightNavigationBars(false);
         webView = new WebView(this);
+        webView.setBackgroundColor(Color.rgb(9, 10, 22));
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -75,6 +89,10 @@ public final class MainActivity extends Activity {
             }
         });
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                updateKeyboardUi();
+            }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return assets.shouldInterceptRequest(request.getUrl());
             }
@@ -87,14 +105,32 @@ public final class MainActivity extends Activity {
         });
         webView.addJavascriptInterface(new SaveInterface(), "AndroidSave");
         webView.addJavascriptInterface(new PrintInterface(), "AndroidPrint");
-        webView.setOnApplyWindowInsetsListener((view, insets) -> {
-            view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
-            return insets;
+
+        // Redimensionner le conteneur, et non le WebView lui-même : ainsi même
+        // les éléments HTML en position fixe restent au-dessus de la navigation.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(9, 10, 22));
+        root.addView(webView, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            int handled = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                | WindowInsetsCompat.Type.ime();
+            Insets safe = insets.getInsets(handled);
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+            boolean visible = insets.isVisible(WindowInsetsCompat.Type.ime());
+            if (keyboardVisible != visible) { keyboardVisible = visible; updateKeyboardUi(); }
+            // Notifier quand même le WebView des changements, avec les zones
+            // déjà gérées remises à zéro : évite le double espace et les marges fantômes.
+            return new WindowInsetsCompat.Builder(insets).setInsets(handled, Insets.NONE).build();
         });
-        setContentView(webView);
-        webView.requestApplyInsets();
+        setContentView(root);
+        ViewCompat.requestApplyInsets(root);
         if (savedInstanceState != null) webView.restoreState(savedInstanceState); else webView.loadUrl(HOME);
+    }
+    private void updateKeyboardUi() {
+        // La navigation interne se masque uniquement pendant la saisie pour
+        // laisser un maximum de place au formulaire au-dessus du clavier.
+        webView.evaluateJavascript("document.documentElement.classList.toggle('keyboard-open'," + keyboardVisible + ");", null);
     }
     private boolean route(Uri uri) {
         if (uri == null) return true;

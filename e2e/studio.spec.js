@@ -296,3 +296,40 @@ test('le dossier publié ne contient pas l’interface administrateur',async()=>
  expect(fs.existsSync('.output/public/admin')).toBe(false);expect(fs.existsSync('.output/public/404.html')).toBe(true);
  expect(fs.readFileSync('.output/public/index.html','utf8')).not.toContain('href="/admin/"');expect(fs.readFileSync('.output/public/_redirects','utf8')).toContain('/r/* https://mock.supabase.co/functions/v1/qr-resolve/:splat 302');
 });
+
+test('administration mobile : boutons tactiles, cartes clients et navigation dans la zone visible',async({page})=>{
+ test.setTimeout(60000);
+ const {clients}=await mockSupabase(page);
+ await page.setViewportSize({width:320,height:640});await page.goto('/admin/');
+ await page.locator('#password').fill('mot-de-passe-exemple');
+ await page.locator('#password-toggle').click();await expect(page.locator('#password')).toHaveAttribute('type','text');await expect(page.locator('#password-toggle')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#password-toggle').click();await expect(page.locator('#password')).toHaveAttribute('type','password');
+ await page.locator('#login-button').click();await expect(page.locator('#app-view')).toBeVisible();
+ clients[0].client_name='Client au nom long pour vérifier que les cartes ne débordent pas';
+ await page.evaluate(()=>refreshAll());
+ for(const [width,height] of [[320,640],[375,812],[414,896],[667,375]]){
+  await page.setViewportSize({width,height});
+  await page.locator('.bottom-nav [data-view=clients]').click();
+  await expect(page.locator('.bottom-nav [data-view=clients]')).toHaveAttribute('aria-current','page');
+  const dimensions=await page.evaluate(()=>{
+   const nav=document.querySelector('.bottom-nav').getBoundingClientRect();
+   const buttons=[...document.querySelectorAll('.bottom-nav button')].map(x=>{const r=x.getBoundingClientRect();return {width:r.width,height:r.height,left:r.left,right:r.right}});
+   const row=document.querySelector('#client-rows tr').getBoundingClientRect();
+   return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,nav:{top:nav.top,bottom:nav.bottom},buttons,row:{left:row.left,right:row.right}};
+  });
+  expect(dimensions.scrollWidth,`largeur ${width}`).toBeLessThanOrEqual(width);
+  expect(dimensions.nav.bottom,`navigation ${width}`).toBeLessThanOrEqual(height+1);
+  expect(dimensions.nav.top).toBeGreaterThanOrEqual(0);
+  for(const b of dimensions.buttons){expect(b.height).toBeGreaterThanOrEqual(44);expect(b.width).toBeGreaterThanOrEqual(44);expect(b.left).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual(width)}
+  expect(dimensions.row.left).toBeGreaterThanOrEqual(0);expect(dimensions.row.right).toBeLessThanOrEqual(width);
+  await expect(page.locator('#client-rows td[data-label="QR enregistrés"]')).toContainText('0 / illimité');
+ }
+ await page.evaluate(()=>document.documentElement.classList.add('keyboard-open'));
+ await expect(page.locator('.bottom-nav')).toBeHidden();
+ await page.evaluate(()=>document.documentElement.classList.remove('keyboard-open'));
+ await expect(page.locator('.bottom-nav')).toBeVisible();
+ await page.locator('.bottom-nav [data-view=settings]').click();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ await expect.poll(()=>page.evaluate(()=>{const a=document.querySelector('#save-settings-button').getBoundingClientRect(),n=document.querySelector('.bottom-nav').getBoundingClientRect();return a.bottom<=n.top+1})).toBe(true);
+ await page.locator('.bottom-nav [data-view=clients]').click();await page.locator('#client-rows [data-edit-client]').first().click();await expect(page.locator('#client-edit-panel')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>document.querySelector('#client-edit-panel').getBoundingClientRect().top>=document.querySelector('.mobile-top').getBoundingClientRect().bottom)).toBe(true);
+});

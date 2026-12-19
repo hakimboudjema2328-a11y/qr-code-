@@ -19,20 +19,106 @@
 .theme-switch{min-width:38px;height:38px;border:1px solid #3c3a51;border-radius:10px;background:#222036;color:#e4d8ff;font-size:17px;transition:transform .18s,background .18s}.theme-switch:hover{transform:translateY(-2px);background:#362a50}.login-theme{float:right}.btn{transition:transform .18s,filter .18s}.btn:hover:not(:disabled){transform:translateY(-2px)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bdf692;outline-offset:3px}.danger{background:#3a202d;color:#ffc6d0;border-color:#734354}.extension-box{border:1px solid #38334b;background:#1c1b2d;border-radius:12px;padding:14px;display:flex;align-items:end;gap:10px;flex-wrap:wrap}.extension-box .field{flex:1;min-width:120px}.extension-box small{flex-basis:100%;color:#a6a0b8;font-size:11px}.quota-cell{white-space:nowrap}.quota-cell small{display:block;color:#9997ac}.danger-note{color:#ffbec8;font-size:11px;line-height:1.6}
 @media(prefers-reduced-motion:no-preference){.stat,.panel{animation:panel-appear .32s ease-out both}@keyframes panel-appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 html[data-theme=light]{--bg:#f5f3fb;--side:#fff;--card:#fff;--line:#ddd7e9;--text:#241e32;--muted:#635e72}html[data-theme=light] body{background:#f5f3fb;color:#241e32}html[data-theme=light] .sidebar,html[data-theme=light] .mobile-top,html[data-theme=light] .bottom-nav{background:#fff;border-color:#e1dbea}html[data-theme=light] .panel,html[data-theme=light] .stat,html[data-theme=light] .login-box,html[data-theme=light] .plan-card,html[data-theme=light] .connected{background:#fff;color:#241e32;border-color:#e2dceb;box-shadow:0 10px 30px #35265b0a}html[data-theme=light] .login-wrap{background:radial-gradient(ellipse at 50% 20%,#e4dafb,transparent 55%),#f5f3fb}html[data-theme=light] .nav button,html[data-theme=light] .bottom-nav button,html[data-theme=light] .top-title,html[data-theme=light] .stat-head,html[data-theme=light] .welcome p,html[data-theme=light] .panel-head p,html[data-theme=light] .panel-pad>p,html[data-theme=light] .muted,html[data-theme=light] .security-box p,html[data-theme=light] .security-box li,html[data-theme=light] .login-box p,html[data-theme=light] .plan-card p,html[data-theme=light] .action-note,html[data-theme=light] .field small,html[data-theme=light] .quota-cell small{color:#635e72}html[data-theme=light] .nav button:hover,html[data-theme=light] .nav button.active,html[data-theme=light] .bottom-nav button.active{background:#eee7fa;color:#593997}html[data-theme=light] .top-title b,html[data-theme=light] td strong,html[data-theme=light] .connected strong{color:#241e32}html[data-theme=light] .input,html[data-theme=light] .search{background:#f9f7fc;color:#241e32;border-color:#d5cee0}html[data-theme=light] .field,html[data-theme=light] .checkline{color:#3d354c}html[data-theme=light] .btn-outline,html[data-theme=light] .quick-item,html[data-theme=light] .theme-switch{background:#f1eef8;color:#4b3d64;border-color:#d9d1e7}html[data-theme=light] th{background:#f6f3fa;color:#6b6279}html[data-theme=light] td{color:#4c4559;border-color:#e9e4ee}html[data-theme=light] .panel-head,html[data-theme=light] .topbar{border-color:#ebe6f0}html[data-theme=light] .extension-box{background:#f7f4fb;border-color:#ded7ea}html[data-theme=light] .extension-box small{color:#655e72}html[data-theme=light] .danger{background:#fff0f2;color:#9b2e45;border-color:#e9c3cc}html[data-theme=light] .danger-note{color:#922c43}html[data-theme=light] .eyebrow,html[data-theme=light] .text-button{color:#6945a9}html[data-theme=light] .alert{background:#fbe9ed;color:#7e273c;border-color:#edc0ca}html[data-theme=light] .alert.success{background:#e6f7ec;color:#20583a;border-color:#bbe4ca}html[data-theme=light] .empty{color:#716b7e}html[data-theme=light] .code-reveal{background:#f0e9f9;color:#35264b;border-color:#c9b5e2}html[data-theme=light] .code-reveal p{color:#665574}html[data-theme=light] .code-value{background:white;color:#211a30;border-color:#9b7dc2}
+
+/* Interface 4.1 : lisible au doigt, sans éléments coincés aux bords. */
+:root{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+.brand-mark{border-radius:13px;border-color:#c5aaff77;background:linear-gradient(145deg,#c19cff,#7552eb);box-shadow:0 9px 24px #7552eb35}
+.btn{min-height:48px;padding:0 17px;border-radius:13px;font-size:13px;line-height:1.2;letter-spacing:.01em;white-space:normal}
+.btn-primary{background:linear-gradient(125deg,#b995ff,#7c59ed);box-shadow:0 8px 22px #7a54e736}
+.btn-outline{background:#222438;border-color:#3c3d56}
+.btn:active:not(:disabled),.quick-item:active{transform:scale(.98)}
+.theme-switch{min-width:44px;width:44px;height:44px;border-radius:13px;font-size:19px}
+.text-button{min-height:40px;font-size:12px}
+.nav button{min-height:48px;height:auto;font-size:13px;gap:12px}
+.nav button svg{width:20px;height:20px;flex:none}
+.nav button .side-label{width:auto;text-align:left;font-size:13px;line-height:1.2}
+.nav button.active{background:linear-gradient(100deg,#423060,#302844);box-shadow:inset 3px 0 #bb9cff}
+.panel,.stat{border-color:#323249;box-shadow:0 8px 28px #05040d1a}
+.panel{overflow:hidden}.panel-head h2,.panel-pad h2{font-size:18px}
+.stat{background:linear-gradient(145deg,#1e2035,#151727)}
+.stat-head{font-size:12px}.stat-icon{border-radius:12px}
+.input,.search{min-height:48px;border-radius:12px;font-size:14px;transition:border-color .18s,box-shadow .18s}
+.input:focus,.search:focus{box-shadow:0 0 0 3px #a47eff29}
+.field{font-size:13px}.field small,.action-note{line-height:1.5}
+.password-field{position:relative;display:flex;min-width:0}
+.password-field .input{padding-right:87px}
+.password-toggle{position:absolute;right:4px;top:4px;bottom:4px;min-width:75px;border:0;border-radius:9px;background:#29263d;color:#d6c6ff;font-size:12px;font-weight:800}
+.login-wrap{min-height:100vh;padding:24px 18px}
+@supports(min-height:100dvh){.login-wrap{min-height:100dvh}}
+.login-box{border-radius:24px;background:linear-gradient(155deg,#1d1d31,#151625);box-shadow:0 25px 80px #0007;border-color:#45405b}
+.login-box .brand{margin-bottom:30px}.login-box h1{font-size:34px}
+.login-form{gap:16px}.login-form .btn{min-height:52px;font-size:14px}
+.login-box p,.quick p{font-size:13px}.login-help a{display:inline-flex;align-items:center;justify-content:center;margin-top:5px}
+.client-identity{display:grid;gap:2px;min-width:0}.client-identity strong,.client-identity span{overflow-wrap:anywhere}
+.quick-item{min-height:48px;border-radius:12px;font-size:13px}
+.status{display:inline-flex;align-items:center;line-height:1.25}
+html[data-theme=light] .password-toggle{background:#eee7f8;color:#594179}
+html[data-theme=light] .nav button.active{box-shadow:inset 3px 0 #8a68d9}
+html[data-theme=light] .login-box{background:#fff;border-color:#ded5ed}
+html[data-theme=light] .stat{background:#fff}
+@media(max-width:720px){
+  .mobile-top{position:sticky;top:0;z-index:6;min-height:68px;height:auto;padding:10px 14px;gap:8px;background:#101120f2;box-shadow:0 8px 22px #05040d30}
+  .mobile-top .brand{min-width:0;font-size:15px;gap:8px}.mobile-top .brand-mark{width:36px;height:36px;flex:none}
+  .mobile-top .brand small{font-size:8px;letter-spacing:1.35px}.mobile-top .top-actions{gap:6px;flex:none}
+  .mobile-top .btn{min-height:44px;padding:0 10px;font-size:11px}
+  .main{padding:22px 16px calc(108px + env(safe-area-inset-bottom))}
+  .panel,form,.code-reveal{scroll-margin-top:84px}
+  .welcome{margin:5px 0 21px;gap:12px}.welcome h1{font-size:clamp(27px,7.8vw,34px)}
+  .welcome p{font-size:13px;line-height:1.55}.welcome>.btn{width:100%}
+  .cards.four{gap:10px}.stat{min-width:0;padding:15px}.stat strong{font-size:26px;margin-top:12px}
+  .stat-head{font-size:11px;gap:5px}.stat small{font-size:10px;line-height:1.3}.stat-icon{width:32px;height:32px;flex:none}
+  .panel-head,.panel-pad{padding:17px}.panel-head p,.panel-pad>p{font-size:12px}
+  .form-grid-admin,.settings-body{gap:16px}.field{font-size:13px}.input,.search{font-size:16px}
+  .form-grid-admin .actions,.inline-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .form-grid-admin .actions .btn,.inline-actions .btn,#delete-client-button,#save-settings-button{width:100%}
+  .extension-box .btn{min-height:48px}.code-value{font-size:15px}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 8px max(8px,env(safe-area-inset-bottom));border-top:1px solid #3b3853;background:#151625f7;box-shadow:0 -8px 26px #05040d42}
+  .bottom-nav button{min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;border-radius:12px;font-size:10px;line-height:1.1;letter-spacing:.01em}
+  .bottom-nav button svg{width:21px;height:21px;flex:none}
+  .bottom-nav button .nav-text{display:block;font-size:10px;line-height:1.1}
+  .bottom-nav button.active{color:#e9dcff;background:#40315c}
+  html.keyboard-open .bottom-nav{display:none}
+  html.keyboard-open .main{padding-bottom:22px}
+  .table-wrap,.data-list{max-height:none;overflow:visible}
+  .table-wrap table,.table-wrap tbody{display:block;width:100%;min-width:0}
+  .table-wrap thead{display:none}
+  .table-wrap tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:12px;border:1px solid #383950;border-radius:15px;background:#1b1d30;overflow:hidden}
+  .table-wrap td{display:flex;min-width:0;flex-direction:column;gap:5px;padding:11px 13px;border:0!important;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  .table-wrap td[data-label]::before{content:attr(data-label);color:#a09bb4;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .table-wrap td.client-cell,.table-wrap td.action-cell{grid-column:1 / -1}
+  .table-wrap td.client-cell{border-bottom:1px solid #35354c!important;padding-bottom:12px}
+  .table-wrap td.client-cell strong{font-size:15px}.table-wrap td .status{align-self:flex-start}
+  .table-wrap td.action-cell{padding-top:4px}.table-wrap td.action-cell .btn{width:100%;min-height:46px}
+  html[data-theme=light] .mobile-top{background:#fffffff2;box-shadow:0 8px 22px #35265b12}
+  html[data-theme=light] .bottom-nav{background:#fffffff7;box-shadow:0 -8px 26px #35265b12}
+  html[data-theme=light] .bottom-nav button.active{background:#eee7fa;color:#593997}
+  html[data-theme=light] .table-wrap tr{background:#faf8fd;border-color:#e0d9ea}
+  html[data-theme=light] .table-wrap td[data-label]::before{color:#736981}
+  html[data-theme=light] .table-wrap td.client-cell{border-color:#e8e2ee!important}
+}
+@media(max-width:360px){
+  .mobile-top{padding-inline:10px}.mobile-top .brand{font-size:13px}.mobile-top .brand-mark{width:32px;height:32px}
+  .mobile-top .btn{font-size:10px;padding:0 8px}.mobile-top .theme-switch{width:40px;min-width:40px}
+  .main{padding-left:12px;padding-right:12px}.cards.four{gap:8px}.stat{padding:12px}
+}
+
 </style><script>try{if(localStorage.getItem('massify-admin-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script><script src="vendor/supabase.js"></script><script src="supabase-config.js"></script></head><body>
 <div id="login-view" class="login-wrap"><div class="login-box">
  <button class="theme-switch login-theme" type="button" data-theme-switch aria-label="Activer le thème clair">☀</button><div class="brand"><span class="brand-mark">✣</span><span>Massify-qrcode<small>ADMINISTRATION</small></span></div>
  <div class="eyebrow">ESPACE PRIVÉ</div><h1>Aux commandes<span>.</span></h1>
  <p>Connectez-vous pour gérer vos abonnements, vos clients et leurs accès.</p>
  <div id="setup-note" class="setup" hidden>La connexion n’est pas encore configurée. Ajoutez l’URL et la clé publique Supabase.</div>
- <form id="login-form" class="login-form"><label class="field">Mot de passe<input id="password" class="input" type="password" minlength="8" maxlength="256" autocomplete="current-password" placeholder="Votre mot de passe" required></label><div id="login-error" class="alert" role="alert" hidden></div><button class="btn btn-primary" type="submit" id="login-button">Accéder à mon espace →</button></form>
+ <form id="login-form" class="login-form"><div class="field"><label for="password">Mot de passe</label><div class="password-field"><input id="password" class="input" type="password" minlength="8" maxlength="256" autocomplete="current-password" placeholder="Votre mot de passe" required><button id="password-toggle" class="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Afficher le mot de passe">Afficher</button></div></div><div id="login-error" class="alert" role="alert" hidden></div><button class="btn btn-primary" type="submit" id="login-button">Accéder à mon espace <span aria-hidden="true">→</span></button></form>
  <p class="login-help">Accès réservé aux administrateurs autorisés.<br><a id="recovery-link" class="text-button" href="https://massify-qrcode.pages.dev/?forgot=1">Mot de passe oublié ?</a></p>
 </div></div>
 <div id="app-view" hidden>
  <div class="mobile-top"><div class="brand"><span class="brand-mark">✣</span><span>Massify-qrcode<small>ADMINISTRATION</small></span></div><div class="top-actions"><button class="theme-switch" type="button" data-theme-switch aria-label="Activer le thème clair">☀</button><button class="btn btn-outline" onclick="logout()">Déconnexion</button></div></div>
  <div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">✣</span><span>Massify-qrcode<small>ADMINISTRATION</small></span></div>
   <div><p class="nav-label">ESPACE DE TRAVAIL</p><nav class="nav" aria-label="Navigation administration">
-   <button data-view="dashboard" class="active"><span>◫</span> Vue d’ensemble</button><button data-view="clients"><span>♙</span> Clients &amp; accès</button><button data-view="plans"><span>✦</span> Abonnements</button><button data-view="settings"><span>⚙</span> Paramètres</button>
+   <button data-view="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span class="side-label">Vue d’ensemble</span></button><button data-view="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg><span class="side-label">Clients &amp; accès</span></button><button data-view="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h7"/></svg><span class="side-label">Abonnements</span></button><button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="side-label">Paramètres</span></button>
   </nav></div><div class="sidebar-bottom"><div class="connected"><strong><i></i> Espace sécurisé</strong><span>Administrateur</span></div><button class="text-button" onclick="logout()">↪ Se déconnecter</button></div>
  </aside><main class="main">
   <div class="topbar"><div class="top-title">Espace de travail <span style="padding:0 8px;color:#646378">/</span> <b id="breadcrumb">Vue d’ensemble</b></div><div class="top-actions"><button class="theme-switch" type="button" data-theme-switch aria-label="Activer le thème clair">☀</button><span class="pill">✦ ADMINISTRATEUR</span><a id="visit-site" class="btn btn-outline" href="https://massify-qrcode.pages.dev/" rel="noopener">Voir le site ↗</a><div class="profile">A</div></div></div>
@@ -58,7 +144,7 @@ html[data-theme=light]{--bg:#f5f3fb;--side:#fff;--card:#fff;--line:#ddd7e9;--tex
     <div class="panel panel-pad"><div class="row-head"><div><h2>Vos formules</h2><p class="muted">Masquez une formule sans affecter les clients existants.</p></div></div><div id="plan-list" class="plan-list"></div></div></div>
   </div>
   <div id="settings" class="view" hidden><div class="welcome"><div><div class="eyebrow">PERSONNALISATION</div><h1>Vos paramètres<span>.</span></h1><p>Gérez les coordonnées et le message affichés sur votre site.</p></div></div><div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>Contact et réseaux</h2><p>Ces informations sont publiques.</p></div></div><form class="settings-body" id="settings-form"><label class="field">Numéro WhatsApp international <small>Sans + ni espaces. Exemple : 213...</small><input id="settings-whatsapp" class="input" type="tel" required maxlength="15"></label><label class="field">Lien Instagram<input id="settings-instagram" class="input" type="url" maxlength="300" placeholder="https://www.instagram.com/..."></label><label class="field">Lien Facebook<input id="settings-facebook" class="input" type="url" maxlength="500" placeholder="https://www.facebook.com/..."></label><label class="field">Annonce publique (facultative)<textarea id="settings-announcement" class="input" maxlength="180"></textarea></label><div id="settings-alert" class="alert" role="status" hidden></div><div><button class="btn btn-primary" type="submit" id="save-settings-button">Enregistrer →</button></div></form></div><div class="panel security-box"><h3>Un fonctionnement simple</h3><ul><li>Le client choisit une formule et envoie sa demande sur WhatsApp.</li><li>Après votre accord, créez son compte et transmettez son code en privé.</li><li>Définissez une date de fin ou laissez l’accès sans limite.</li><li>À l’expiration, les anciens QR restent téléchargeables.</li></ul><p>Les nouveaux QR Web et WhatsApp sont désactivables. Les autres types, et les anciens QR statiques déjà distribués, restent utilisables. L’expiration seule ne coupe pas les QR existants.</p></div></div></div>
- </main></div><nav class="bottom-nav" aria-label="Navigation mobile"><button data-view="dashboard" class="active"><span>◫</span> Accueil</button><button data-view="clients"><span>♙</span> Clients</button><button data-view="plans"><span>✦</span> Formules</button><button data-view="settings"><span>⚙</span> Réglages</button></nav>
+ </main></div><nav class="bottom-nav" aria-label="Navigation mobile"><button data-view="dashboard" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span class="nav-text">Accueil</span></button><button data-view="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg><span class="nav-text">Clients</span></button><button data-view="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h7"/></svg><span class="nav-text">Formules</span></button><button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="nav-text">Réglages</span></button></nav>
 </div>
 <script>
 'use strict';
@@ -67,17 +153,19 @@ const state={client:null,session:null,clients:[],plans:[],view:'dashboard'};
 const names={dashboard:'Vue d’ensemble',clients:'Clients & accès',plans:'Abonnements',settings:'Paramètres'};
 function updateThemeButtons(){const light=document.documentElement.dataset.theme==='light';document.querySelectorAll('[data-theme-switch]').forEach(b=>{b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?'Activer le thème sombre':'Activer le thème clair');b.title=light?'Thème sombre':'Thème clair'})}
 document.querySelectorAll('[data-theme-switch]').forEach(b=>b.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';try{localStorage.setItem('massify-admin-theme',light?'light':'dark')}catch{}updateThemeButtons()}));updateThemeButtons();
+function setPasswordVisible(visible){$('password').type=visible?'text':'password';$('password-toggle').textContent=visible?'Masquer':'Afficher';$('password-toggle').setAttribute('aria-pressed',String(visible));$('password-toggle').setAttribute('aria-label',visible?'Masquer le mot de passe':'Afficher le mot de passe')}
+$('password-toggle').addEventListener('click',()=>setPasswordVisible($('password').type==='password'));
 function showAlert(id,text,ok=false){const e=$(id);e.textContent=text;e.hidden=!text;e.classList.toggle('success',ok)}
-function setView(name){if(!names[name])return;state.view=name;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==name);document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('breadcrumb').textContent=names[name];window.scrollTo({top:0,behavior:'smooth'})}
+function setView(name){if(!names[name])return;state.view=name;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==name);document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('breadcrumb').textContent=names[name];window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 async function invoke(name,body){const {data,error}=await state.client.functions.invoke(name,{body});if(error){let detail;try{detail=await error.context?.json()}catch{}throw Error(detail?.error||'Service temporairement indisponible.')}return data}
 async function checkAdmin(session){if(!session)return false;const {data,error}=await state.client.rpc('qr_is_admin');return !error&&data===true}
 async function enter(session){if(!await checkAdmin(session)){await state.client.auth.signOut();showAlert('login-error','Ce compte ne possède pas les droits administrateur.');return}state.session=session;$('login-view').hidden=true;$('app-view').hidden=false;await Promise.all([refreshAll(),loadSettings()])}
-$('login-form').addEventListener('submit',async e=>{e.preventDefault();showAlert('login-error','');const b=$('login-button');b.disabled=true;try{const data=await invoke('qr-admin-auth',{password:$('password').value});if(!data?.access_token||!data?.refresh_token)throw Error('Connexion impossible.');const r=await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(r.error)throw r.error;$('password').value='';await enter(r.data.session)}catch(err){showAlert('login-error',/Trop de tentatives/i.test(err.message)?err.message:'Mot de passe incorrect ou connexion momentanément indisponible.')}finally{b.disabled=false}});
-async function logout(){if(state.client)await state.client.auth.signOut({scope:'local'});state.session=null;state.clients=[];state.plans=[];$('code-value').value='';$('code-reveal').hidden=true;$('app-view').hidden=true;$('login-view').hidden=false;setView('dashboard')}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();showAlert('login-error','');const b=$('login-button');b.disabled=true;try{const data=await invoke('qr-admin-auth',{password:$('password').value});if(!data?.access_token||!data?.refresh_token)throw Error('Connexion impossible.');const r=await state.client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(r.error)throw r.error;$('password').value='';setPasswordVisible(false);await enter(r.data.session)}catch(err){showAlert('login-error',/Trop de tentatives/i.test(err.message)?err.message:'Mot de passe incorrect ou connexion momentanément indisponible.')}finally{b.disabled=false}});
+async function logout(){if(state.client)await state.client.auth.signOut({scope:'local'});$('password').value='';setPasswordVisible(false);state.session=null;state.clients=[];state.plans=[];$('code-value').value='';$('code-reveal').hidden=true;$('app-view').hidden=true;$('login-view').hidden=false;setView('dashboard')}
 function clientStatus(c){return !c.is_active?['Désactivé','inactive']:(c.expires_at&&new Date(c.expires_at)<=new Date()?['Expiré','expired']:['Actif','paid'])}
 function dateText(value){return value?new Intl.DateTimeFormat('fr-DZ',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'Sans limite'}
-function rows(items,buttons=false){return items.map(c=>{const [label,cls]=clientStatus(c),used=c.qr_count,quota=c.qr_limit===null||c.qr_limit===undefined?'illimité':String(c.qr_limit);return `<tr><td><strong>${esc(c.client_name)}</strong>${c.phone?`<br><span class="muted">${esc(c.phone)}</span>`:''}</td><td>${esc(c.plan_name||'Sans formule')}</td><td>${esc(dateText(c.expires_at))}</td><td><span class="status ${cls}">${label}</span></td>${buttons?`<td class="quota-cell">${esc(used??'—')} / ${esc(quota)}<small>QR enregistrés</small></td><td><button class="btn btn-outline" type="button" data-edit-client="${esc(c.user_id)}">Gérer</button></td>`:''}</tr>`}).join('')}
+function rows(items,buttons=false){return items.map(c=>{const [label,cls]=clientStatus(c),used=c.qr_count,quota=c.qr_limit===null||c.qr_limit===undefined?'illimité':String(c.qr_limit);return `<tr><td class="client-cell" data-label="Client"><div class="client-identity"><strong>${esc(c.client_name)}</strong>${c.phone?`<span class="muted">${esc(c.phone)}</span>`:''}</div></td><td data-label="Abonnement">${esc(c.plan_name||'Sans formule')}</td><td data-label="Fin de l’accès">${esc(dateText(c.expires_at))}</td><td data-label="État"><span class="status ${cls}">${label}</span></td>${buttons?`<td class="quota-cell" data-label="QR enregistrés">${esc(used??'—')} / ${esc(quota)}</td><td class="action-cell"><button class="btn btn-outline" type="button" data-edit-client="${esc(c.user_id)}">Gérer</button></td>`:''}</tr>`}).join('')}
 function planText(p){return p.price_dzd===null?'Prix à préciser':new Intl.NumberFormat('fr-DZ').format(p.price_dzd)+' DA'}
 function fillSelect(id,selected=''){const el=$(id);el.innerHTML='<option value="">Sans formule associée</option>'+state.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.is_active?'':' (masquée)'}</option>`).join('');el.value=selected||''}
 function renderClients(){const q=$('client-search').value.trim().toLocaleLowerCase();const filtered=state.clients.filter(c=>(c.client_name+' '+c.phone+' '+c.plan_name).toLocaleLowerCase().includes(q));$('client-rows').innerHTML=rows(filtered,true);$('client-empty').hidden=filtered.length>0;$('recent-rows').innerHTML=rows(state.clients.slice(0,6));$('recent-empty').hidden=state.clients.length>0}
